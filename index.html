@@ -1,15 +1,370 @@
 <!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="robots" content="noindex">
-<title>Silverthread</title>
-<style>
-body{margin:0;min-height:100vh;display:grid;place-items:center;font-family:system-ui,sans-serif;background:#fff;color:#222}
-</style>
-</head>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Silverthread: follow-up for the emails you write with Claude</title>
+<meta name="description" content="Add Silverthread to Claude, and your outreach keeps going after you close the chat.">
+<link rel="icon" type="image/png" sizes="64x64" href="data:image/png;base64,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"><link rel="apple-touch-icon" href="data:image/png;base64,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">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>:root{--ink:#141414;--grey:#5C5C5C;--mute:#8C8C8C;--line:#E4E2DC;--canvas:#F4F3EF;--cobalt:#2A45F5;--verm:#D9472A;--moss:#2E8B57;--peach:#F6B9A4;--cream:#FBE3B0;--stage-a:linear-gradient(135deg,#2A45F5 0%,#7C8DFF 45%,#F6B9A4 80%,#FBE3B0 100%);--stage-b:linear-gradient(225deg,#2A45F5 0%,#7C8DFF 45%,#F6B9A4 80%,#FBE3B0 100%)}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html,body{margin:0;background:var(--canvas)}
+body{color:var(--ink);font:400 17px/1.5 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased;-webkit-text-size-adjust:100%}
+h1,h2,p,ol,ul,dl,dd{margin:0;padding:0}
+ol,ul{list-style:none}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--cobalt);outline-offset:2px}
+.nb{white-space:nowrap}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.page{display:grid;gap:12px;max-width:1360px;margin:0 auto;padding:12px 12px 0}
+.stage{display:grid;justify-items:center;align-content:start;gap:22px;min-width:0;padding:36px 16px 24px;border-radius:24px;text-align:center}
+.ink{background:var(--ink);color:var(--canvas)}
+.cobalt{background:var(--cobalt);color:#fff}
+.white{background:#fff}
+.peach{background:var(--peach)}
+.cream{background:var(--cream)}
+h1,.h{font-family:'Instrument Serif',Georgia,serif;font-weight:400;letter-spacing:-.015em;text-wrap:balance}
+h1{max-width:none;font-size:clamp(42px,11vw,72px);line-height:1}
+h1 span{display:block}
+h1 .dim{color:rgba(244,243,239,.62)}
+h1 b{font-weight:400}
+h1 .n-ai{color:#F6B9A4}
+h1 .n-us{color:#8FA0FF}
+.h{max-width:13em;font-size:clamp(46px,11.6vw,100px);line-height:.98}
+.ln{display:block}
+.lede{max-width:30em;font-size:19px;line-height:1.4;font-weight:600;text-wrap:pretty}
+.line{max-width:30em;margin-top:-6px;font-size:19px;line-height:1.4;text-wrap:pretty}
+.lock{display:inline-flex;align-items:center;gap:10px;font:400 30px/1 'Instrument Serif',Georgia,serif}
+.hero{padding-top:28px}
+.hero .lock{margin-bottom:6px}
+.hero img{display:block;filter:brightness(0) invert(1)}
+
+/* form */
+.join{width:100%;max-width:560px;text-align:left}
+.q{margin:0 0 10px;font-size:15px;font-weight:600;line-height:1.35}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px}
+.chips label{cursor:pointer}
+.chips input{position:absolute;opacity:0;pointer-events:none}
+.chips span{display:inline-block;padding:9px 16px;border:1.5px solid rgba(244,243,239,.34);border-radius:99px;font-size:15px;font-weight:500;line-height:1.3;transition:background-color .14s,color .14s,border-color .14s}
+.chips input:checked+span{background:var(--canvas);border-color:var(--canvas);color:var(--ink)}
+.chips input:focus-visible+span{outline:3px solid var(--cobalt);outline-offset:2px}
+@media (hover:hover){.chips label:hover span{border-color:var(--canvas)}}
+.lab{display:block;margin-bottom:8px;font-size:15px;font-weight:600}
+.row{display:grid;gap:8px}
+input[type=email]{display:block;width:100%;min-width:0;height:54px;padding:0 16px;border:0;border-radius:14px;background:#fff;color:var(--ink);font:400 16px Inter,sans-serif}
+input[type=email]:focus{outline:3px solid var(--cobalt);outline-offset:2px}
+button,.btn{display:inline-flex;align-items:center;justify-content:center;height:54px;padding:0 26px;border:0;border-radius:999px;background:var(--cobalt);color:#fff;font:600 16px/1 Inter,sans-serif;white-space:nowrap;text-decoration:none;cursor:pointer;transition:background-color .14s}
+@media (hover:hover){button:hover:not(:disabled),.btn:hover{background:#1F37D6}}
+button:disabled{opacity:.6;cursor:default}
+.row button{width:100%}
+.small{margin-top:12px;font-size:14px;color:rgba(244,243,239,.62)}
+.small a{color:inherit}
+.join>*{scroll-margin:24px}
+.err{margin-top:12px;font-size:14px;font-weight:500;color:#FFAD99}
+#step2 button{margin-top:4px}
+.done h2{outline:none;font:400 44px/1.05 'Instrument Serif',Georgia,serif}
+.done p{margin:8px 0 20px;color:rgba(244,243,239,.75)}
+.share{display:flex;flex-wrap:wrap;align-items:center;gap:14px}
+.cap{font-size:14px;color:rgba(244,243,239,.75)}
+.note{margin-top:18px;font-size:15px;color:rgba(244,243,239,.75)}
+.note a{color:#fff;text-underline-offset:3px}
+
+/* pictures */
+.frame{width:100%;max-width:760px;padding:14px;border-radius:22px;background:var(--stage-a);text-align:left}
+.frame--b{background:var(--stage-b)}
+.pic{width:100%;max-width:760px;text-align:left}
+.panel{overflow:hidden;border-radius:16px;background:#fff;color:var(--ink);font-size:15px;line-height:1.45;box-shadow:0 1px 2px rgba(0,0,0,.05),0 18px 40px -28px rgba(0,0,0,.35)}
+.dk{padding:18px 18px 22px;background:#1C1C1B;color:#EDEDE8}
+.app{margin-bottom:16px;line-height:0}
+.app svg{width:24px;height:24px}
+.you{width:fit-content;max-width:86%;margin-left:auto;padding:11px 15px;border-radius:18px 18px 6px 18px;background:#33332F}
+.ai{display:flex;gap:12px;align-items:flex-start;margin-top:20px}
+.av{display:inline-flex;flex:none;align-items:center;justify-content:center;width:32px;height:32px;border-radius:50%;background:#33332F}
+.ai .t{flex:1;min-width:0;padding-top:4px}
+.stats div{display:flex;justify-content:space-between;gap:16px;padding:10px 0;border-top:1px solid #3A3A36}
+.stats div:first-child{padding-top:0;border-top:0}
+.stats dt{color:#9B9B94}
+.stats dd{text-align:right}
+.vs{width:100%;border-collapse:collapse;table-layout:fixed;font-size:15px;line-height:1.35}
+.vs th,.vs td{width:50%;padding:13px 12px;border-top:1px solid var(--line);text-align:left;vertical-align:top}
+.vs thead th{border-top:0;padding-block:15px 13px;font-weight:600}
+.vs th+th,.vs td+td{border-left:1px solid var(--line)}
+.vs thead th:first-child{color:var(--grey)}
+.vs__t{text-wrap:pretty}
+.vs td>span{display:grid;grid-template-columns:18px minmax(0,1fr);gap:7px;align-items:start}
+.vs__mk{display:block;width:18px;height:18px;margin-top:1px}
+.vs td:first-child{color:var(--mute)}
+.vs td:first-child .vs__mk{color:#B5B3AC}
+.vs td+td{color:var(--ink);font-weight:500}
+.vs td+td .vs__mk{color:var(--cobalt)}
+.sched{padding-top:4px}
+.sched li{position:relative;padding:0 0 20px 30px}
+.sched li:last-child{padding-bottom:0}
+.sched li:before{content:"";position:absolute;left:0;top:5px;width:14px;height:14px;border-radius:50%;background:var(--dot)}
+.sched li:not(:last-child):after{content:"";position:absolute;left:6px;top:25px;bottom:3px;width:2px;background:#3A3A36}
+.sched b{display:block;font-weight:600;line-height:1.3}
+.sched li>span{display:block;margin-top:3px;color:#9B9B94}
+.conn{text-align:left}
+.conn__h{padding:16px 18px;font-weight:600;font-size:1.08em}
+.conn__r{display:grid;grid-template-columns:34px minmax(0,1fr) auto;align-items:center;gap:14px;padding:16px 18px;border-top:1px solid var(--line)}
+.conn__i{display:flex;align-items:center;justify-content:center;width:34px;height:34px}
+.conn__i>svg{display:block;max-width:100%;height:auto}
+.conn__i>svg[viewBox="52 42 88 66"]{width:28px}
+.conn b{font-weight:600}
+.sw{position:relative;width:46px;height:28px;border-radius:99px;background:var(--cobalt)}
+.sw:after{content:"";position:absolute;top:3px;right:3px;width:22px;height:22px;border-radius:50%;background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.2)}
+.m{display:flex;gap:12px;padding:16px 18px;border-top:1px solid var(--line)}
+.mav{display:inline-flex;flex:none;align-items:center;justify-content:center;width:34px;height:34px;border-radius:50%;font-size:13px;font-weight:600}
+.mb{flex:1;min-width:0}
+.mh{display:flex;justify-content:space-between;gap:12px;font-size:.93em}
+.mh b{font-weight:600}
+.mh span{color:var(--mute);white-space:nowrap}
+.m p{margin-top:3px}
+.cut{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 14px;padding:14px 18px 16px;border-top:1px solid var(--line)}
+.cut s{font-weight:600;color:var(--mute);text-decoration-color:var(--verm);text-decoration-thickness:2px}
+.pill{display:inline-block;padding:5px 12px;border-radius:99px;background:#EFEEEA;color:var(--grey);font-size:.85em;font-weight:600;white-space:nowrap}
+
+/* duo */
+.duo{display:grid;gap:12px}
+.duo>.stage{align-content:center}
+.duo .cobalt{padding-block:56px;container-type:inline-size}
+.duo .cobalt .h{font-size:min(10.6cqw,88px)}
+.duo .pic{max-width:520px}
+@media (max-width:759.98px){.duo .cobalt .h{font-size:12.2cqw}.duo .cream{padding-inline:8px}.vs th,.vs td{padding-inline:10px}.vs td>span{gap:6px}}
+
+/* relay */
+.relay{--lab:176px;--row:150px;position:relative;width:100%;max-width:1120px;height:calc(var(--row)*4);margin-top:6px;text-align:center}
+.relay__lane{position:absolute;left:0;right:0;top:calc(var(--row)*var(--l) + 4px);height:calc(var(--row) - 8px);display:flex;align-items:center;padding-left:24px;border-radius:18px;background:var(--canvas);color:var(--lc);font:400 30px/1 'Instrument Serif',Georgia,serif;white-space:nowrap}
+.relay__line{position:absolute;top:0;left:var(--lab);width:calc(100% - var(--lab));height:100%;overflow:visible;pointer-events:none}
+.relay__line path{fill:none;stroke:var(--ink);stroke-width:3px;stroke-linecap:round;stroke-linejoin:round;vector-effect:non-scaling-stroke}
+.relay__line .relay__dash{stroke:var(--mute);stroke-dasharray:2 9}
+.relay__line--t{display:none}
+.relay__steps{position:absolute;inset:0}
+.relay__step{position:absolute;left:calc(var(--lab) + (100% - var(--lab)) * (var(--i) + .5) / 7);top:calc(var(--row) * (var(--l) + .42) - 32px);display:grid;justify-items:center;gap:6px;width:calc((100% - var(--lab)) / 7);margin-left:calc((100% - var(--lab)) / -14)}
+.relay__n{display:block;width:64px;height:64px}
+.relay__n svg{display:block;width:100%;height:100%}
+.relay__c{max-width:112px;font-size:15px;font-weight:600;line-height:18px;text-wrap:balance}
+.relay__step--ghost .relay__c{color:var(--mute)}
+.relay__step--ghost s{text-decoration-color:var(--verm);text-decoration-thickness:2px}
+@media (max-width:999.98px){
+  .relay{--row:104px;--head:52px;max-width:480px;height:calc(var(--head) + var(--row) * 7 + 18px)}
+  .relay__lane{left:calc(100% / 4 * var(--l) + 2px);right:auto;top:0;bottom:0;width:calc(100% / 4 - 4px);height:auto;align-items:flex-start;justify-content:center;padding:16px 0 0;font-size:clamp(15px,4.3vw,22px)}
+  .relay__line--w{display:none}
+  .relay__line--t{display:block;left:0;top:var(--head);width:100%;height:calc(var(--row) * 7)}
+  .relay__step{left:calc(100% * (var(--l) + .5) / 4);top:calc(var(--head) + var(--row) * var(--i) + 8px);width:96px;margin-left:-48px}
+  .relay__n{width:48px;height:48px}
+  .relay__c{padding:2px 5px;border-radius:6px;background:var(--canvas);font-size:13px;line-height:16px}
+}
+
+/* tabs */
+.shots{display:grid;justify-items:center;gap:22px;width:100%;margin-top:10px}
+.tabs{display:flex;justify-content:center;gap:10px;width:100%}
+.tabs button{position:relative;flex:0 1 auto;height:50px;padding:0 24px;background:var(--canvas);color:var(--ink);font-size:16px;transition:background-color .14s,color .14s}
+.tabs button[aria-selected="true"]{background:var(--ink);color:var(--canvas)}
+.tabs button[aria-selected="true"]:after{content:"";position:absolute;left:50%;bottom:-9px;margin-left:-10px;border:10px solid transparent;border-bottom:0;border-top-color:var(--ink)}
+@media (hover:hover){.tabs button:hover:not([aria-selected="true"]){background:var(--line)}}
+@media (max-width:620px){.tabs{gap:6px}.tabs button{flex:1 1 0;min-width:0;height:auto;min-height:58px;padding:8px 10px;border-radius:18px;font-size:14px;line-height:1.2;white-space:normal;text-wrap:balance}}
+.conn-pic{max-width:480px}
+
+/* rules */
+.rules{display:grid;gap:10px;width:100%;max-width:1120px;text-align:left}
+.rules li{display:grid;grid-template-columns:44px minmax(0,1fr);align-items:center;gap:14px;padding:16px 18px;border-radius:16px;background:#fff;color:var(--ink)}
+.rules svg{display:block;width:100%;height:auto}
+.rules b{font-size:18px;font-weight:600;line-height:1.25;text-wrap:pretty}
+
+.end{padding-block:64px 56px}
+.end .btn{height:60px;padding:0 44px;font-size:18px}
+footer{padding:22px 16px 36px;font-size:13px;color:var(--mute);text-align:center}
+footer p{max-width:680px;margin:0 auto 8px}
+
+@media (min-width:560px){
+  .row{grid-template-columns:minmax(0,1fr) auto}
+  .row button{width:auto}
+  .rules{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .rules li{grid-template-columns:minmax(0,1fr);align-content:start;justify-items:start}
+  .rules svg{width:52px}
+}
+@media (min-width:760px){
+  .page{gap:16px;padding:40px 40px 0}
+  .stage{gap:28px;padding:64px 28px 32px;border-radius:32px}
+  .hero{padding-top:36px}
+  h1{font-size:clamp(52px,5vw,72px)}
+  .h{font-size:clamp(64px,7vw,100px)}
+  .lede,.line{font-size:22px}
+  .frame{padding:28px;border-radius:28px}
+  .panel{font-size:17px;border-radius:18px}
+  .dk{padding:24px 28px 28px}
+  .m,.conn__h,.conn__r,.cut{padding-inline:26px}
+  .vs{font-size:16px}
+  .vs th,.vs td{padding:16px 20px}
+  .vs thead th{padding-block:18px 15px}
+  .duo{gap:16px}
+  .duo .cobalt{padding-block:88px}
+  .duo .cream{padding:40px 28px}
+  .end{padding-block:96px 88px}
+}
+@media (min-width:1000px){
+  .duo{grid-template-columns:minmax(0,44fr) minmax(0,56fr)}
+  .duo .pic{max-width:620px}
+  .rules{grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+  .rules li{padding:22px}
+  .rules b{font-size:20px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head>
 <body>
-<main><h1>Silverthread</h1><p>Coming soon.</p></main>
-</body>
-</html>
+<div class="page">
+<main class="page" style="padding:0;max-width:none;width:100%">
+
+<section class="stage ink hero">
+  <span class="lock"><svg width="30" height="30" viewBox="0 0 48 48" fill="none" aria-hidden="true"><defs><linearGradient id="mk" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="48" y2="0" spreadMethod="repeat">
+<stop offset="0" stop-color="#C3C7CE"/><stop offset=".45" stop-color="#848B98"/><stop offset=".7" stop-color="#B4B9C2"/><stop offset="1" stop-color="#C3C7CE"/></linearGradient></defs><path d="M6 34 C 14 34, 16 12, 25 12 C 33 12, 34 24, 27 26 C 20 28, 20 18, 30 17 C 37 16, 40 22, 42 24" stroke="url(#mk)" stroke-width="3.4" stroke-linecap="round"/><circle cx="42.5" cy="24.5" r="3.6" fill="#2A45F5"/></svg>Silverthread</span>
+  <h1><span class="dim"><b class="n-ai">Claude</b> follows up only when you ask.</span> <span><b class="n-us">Silverthread</b> follows up even when you forget.</span></h1>
+  <p class="lede">Add Silverthread to Claude, and your outreach keeps going after you close the chat.</p>
+  <div class="join">
+    <form id="step1" novalidate>
+      <p class="q">Which AI do you use most?</p>
+      <div class="chips"><label><input type="radio" name="fields[ai_tool]" value="Claude" required><span>Claude</span></label><label><input type="radio" name="fields[ai_tool]" value="ChatGPT" required><span>ChatGPT</span></label><label><input type="radio" name="fields[ai_tool]" value="Both" required><span>Both</span></label><label><input type="radio" name="fields[ai_tool]" value="Neither yet" required><span>Neither yet</span></label></div>
+      <label class="lab" for="email">Your email</label>
+      <div class="row"><input id="email" type="email" name="email_address" autocomplete="email" inputmode="email" autocapitalize="off" spellcheck="false" required><button type="submit">Add me to the waitlist</button></div>
+      <p class="err" role="alert" hidden></p>
+      <p class="small">Unsubscribe any time. <a href="#privacy">Privacy notice</a></p>
+    </form>
+    <form id="step2" hidden novalidate>
+      <p class="q">How many people at your company email clients or customers?</p>
+      <div class="chips"><label><input type="radio" name="fields[team_size]" value="Just me" required><span>Just me</span></label><label><input type="radio" name="fields[team_size]" value="2–5" required><span>2–5</span></label><label><input type="radio" name="fields[team_size]" value="6–10" required><span>6–10</span></label><label><input type="radio" name="fields[team_size]" value="11–25" required><span>11–25</span></label><label><input type="radio" name="fields[team_size]" value="More than 25" required><span>More than 25</span></label></div>
+      <p class="q">What do you do?</p>
+      <div class="chips"><label><input type="radio" name="fields[work]" value="Agency or studio" required><span>Agency or studio</span></label><label><input type="radio" name="fields[work]" value="Recruiting" required><span>Recruiting</span></label><label><input type="radio" name="fields[work]" value="Real estate" required><span>Real estate</span></label><label><input type="radio" name="fields[work]" value="Consulting" required><span>Consulting</span></label><label><input type="radio" name="fields[work]" value="Founder" required><span>Founder</span></label><label><input type="radio" name="fields[work]" value="Something else" required><span>Something else</span></label></div>
+      <p class="q">Do you pay for Claude or ChatGPT?</p>
+      <div class="chips"><label><input type="radio" name="fields[pays_for_ai]" value="Yes" required><span>Yes</span></label><label><input type="radio" name="fields[pays_for_ai]" value="No" required><span>No</span></label></div>
+      <p class="q">The last time a <span class="nb">follow-up</span> slipped, what happened?</p>
+      <div class="chips"><label><input type="radio" name="fields[last_slip]" value="Lost a client or deal" required><span>Lost a client or deal</span></label><label><input type="radio" name="fields[last_slip]" value="Lost money" required><span>Lost money</span></label><label><input type="radio" name="fields[last_slip]" value="Awkward, but fine" required><span>Awkward, but fine</span></label><label><input type="radio" name="fields[last_slip]" value="Nothing, really" required><span>Nothing, really</span></label></div>
+      <button type="submit">Save my spot</button>
+      <p class="err" role="alert" hidden></p>
+    </form>
+    <div id="done" class="done" hidden>
+      <h2 tabindex="-1">You’re on the list.</h2>
+      <p>We’ll email you when your spot opens. Know someone who forgets to follow up?</p>
+      <div class="share"><button type="button" id="copy">Copy the link</button><span class="cap" id="copied" hidden>Copied</span></div>
+      
+    </div>
+  </div>
+  <div class="frame frame--b" aria-hidden="true"><div class="panel dk"><div class="app"><svg viewBox="0 0 256 257" aria-hidden="true"><path fill="#D97757" d="m50.228 170.321 50.357-28.257.843-2.463-.843-1.361h-2.462l-8.426-.518-28.775-.778-24.952-1.037-24.175-1.296-6.092-1.297L0 125.796l.583-3.759 5.12-3.434 7.324.648 16.202 1.101 24.304 1.685 17.629 1.037 26.118 2.722h4.148l.583-1.685-1.426-1.037-1.101-1.037-25.147-17.045-27.22-18.017-14.258-10.37-7.713-5.25-3.888-4.925-1.685-10.758 7-7.713 9.397.649 2.398.648 9.527 7.323 20.35 15.75L94.817 91.9l3.889 3.24 1.555-1.102.195-.777-1.75-2.917-14.453-26.118-15.425-26.572-6.87-11.018-1.814-6.61c-.648-2.723-1.102-4.991-1.102-7.778l7.972-10.823L71.42 0 82.05 1.426l4.472 3.888 6.61 15.101 10.694 23.786 16.591 32.34 4.861 9.592 2.592 8.879.973 2.722h1.685v-1.556l1.36-18.211 2.528-22.36 2.463-28.776.843-8.1 4.018-9.722 7.971-5.25 6.222 2.981 5.12 7.324-.713 4.73-3.046 19.768-5.962 30.98-3.889 20.739h2.268l2.593-2.593 10.499-13.934 17.628-22.036 7.778-8.749 9.073-9.657 5.833-4.601h11.018l8.1 12.055-3.628 12.443-11.342 14.388-9.398 12.184-13.48 18.147-8.426 14.518.778 1.166 2.01-.194 30.46-6.481 16.462-2.982 19.637-3.37 8.88 4.148.971 4.213-3.5 8.62-20.998 5.184-24.628 4.926-36.682 8.685-.454.324.519.648 16.526 1.555 7.065.389h17.304l32.21 2.398 8.426 5.574 5.055 6.805-.843 5.184-12.962 6.611-17.498-4.148-40.83-9.721-14-3.5h-1.944v1.167l11.666 11.406 21.387 19.314 26.767 24.887 1.36 6.157-3.434 4.86-3.63-.518-23.526-17.693-9.073-7.972-20.545-17.304h-1.36v1.814l4.73 6.935 25.017 37.59 1.296 11.536-1.814 3.76-6.481 2.268-7.13-1.297-14.647-20.544-15.1-23.138-12.185-20.739-1.49.843-7.194 77.448-3.37 3.953-7.778 2.981-6.48-4.925-3.436-7.972 3.435-15.749 4.148-20.544 3.37-16.333 3.046-20.285 1.815-6.74-.13-.454-1.49.194-15.295 20.999-23.267 31.433-18.406 19.702-4.407 1.75-7.648-3.954.713-7.064 4.277-6.286 25.47-32.405 15.36-20.092 9.917-11.6-.065-1.686h-.583L44.07 198.125l-12.055 1.555-5.185-4.86.648-7.972 2.463-2.593 20.35-13.999-.064.065Z"/></svg><span class="sr">Claude</span></div><div class="you">Send these, and follow up with anyone who doesn’t reply.</div><div class="ai"><span class="av"><svg width="16" height="16" viewBox="0 0 24 24"><path d="M12 2.5 L13.8 10.2 L21.5 12 L13.8 13.8 L12 21.5 L10.2 13.8 L2.5 12 L10.2 10.2 Z" fill="#EDEDE8"/></svg></span><div class="t">Done, I set it up in Silverthread. 40 emails go out from your Gmail on Tuesday, and anyone who hasn’t replied by Friday gets a <span class="nb">follow-up</span>.</div></div></div></div>
+</section>
+
+<div class="duo">
+  <section class="stage cobalt"><h2 class="h"><span class="ln">You said you’d follow up on Friday.</span> <span class="ln">Then Friday got busy.</span></h2></section>
+  <section class="stage cream"><div class="pic"><table class="panel vs"><thead><tr><th scope="col">Claude on its own</th><th scope="col">Claude with Silverthread</th></tr></thead><tbody><tr><td><span><svg class="vs__mk" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 10h10" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg><span class="vs__t">Won’t follow up unless you come back and ask</span></span></td><td><span><svg class="vs__mk" viewBox="0 0 20 20" aria-hidden="true"><path d="M4.5 10.5l3.6 3.6 7.4-8.2" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="vs__t">Follows up on the day you chose</span></span></td></tr><tr><td><span><svg class="vs__mk" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 10h10" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg><span class="vs__t">Doesn’t know who replied unless you tell it</span></span></td><td><span><svg class="vs__mk" viewBox="0 0 20 20" aria-hidden="true"><path d="M4.5 10.5l3.6 3.6 7.4-8.2" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="vs__t">Knows who replied, who hasn’t and whose email bounced</span></span></td></tr><tr><td><span><svg class="vs__mk" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 10h10" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg><span class="vs__t">Has no record of what happened after you sent</span></span></td><td><span><svg class="vs__mk" viewBox="0 0 20 20" aria-hidden="true"><path d="M4.5 10.5l3.6 3.6 7.4-8.2" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="vs__t">Answers “who hasn’t replied?” a week later</span></span></td></tr></tbody></table></div></section>
+</div>
+
+<section class="stage white">
+  <h2 class="h">Silverthread does everything after Send.</h2>
+  <div class="relay"><div aria-hidden="true"><div class="relay__lane" style="--l:0;--lc:#D9472A">You</div><div class="relay__lane" style="--l:1;--lc:#141414">Claude</div><div class="relay__lane" style="--l:2;--lc:#2A45F5">Silverthread</div><div class="relay__lane" style="--l:3;--lc:#2E8B57">They</div></div><svg class="relay__line relay__line--w" viewBox="0 0 700 400" preserveAspectRatio="none" aria-hidden="true"><path d="M50 42L70 42Q100 42 100 72L100 112Q100 142 130 142L170 142Q200 142 200 172L200 212Q200 242 230 242L370 242Q400 242 400 272L400 312Q400 342 430 342L470 342Q500 342 500 312L500 272Q500 242 530 242L550 242"/><path class="relay__dash" d="M550 242L650 242"/></svg><svg class="relay__line relay__line--t" viewBox="0 0 400 728" preserveAspectRatio="none" aria-hidden="true"><path d="M50 32C150 32 150 32 150 136C250 136 250 136 250 240L250 344C350 344 350 344 350 448C250 448 250 448 250 552"/><path class="relay__dash" d="M250 552L250 656"/></svg><ol class="relay__steps"><li class="relay__step" style="--i:0;--l:0"><span class="relay__n"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="32" fill="#D9472A"/><path d="M19 19h26a6 6 0 0 1 6 6v13a6 6 0 0 1-6 6H31l-9 7v-7h-3a6 6 0 0 1-6-6V25a6 6 0 0 1 6-6Z" fill="#fff"/></svg></span><span class="relay__c"><span class="sr">You: </span>Ask once</span></li><li class="relay__step" style="--i:1;--l:1"><span class="relay__n"><svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="16" fill="#33332F"/><path d="M12 2.5 L13.8 10.2 L21.5 12 L13.8 13.8 L12 21.5 L10.2 13.8 L2.5 12 L10.2 10.2 Z" transform="translate(12.8 12.8) scale(1.6)" fill="#EDEDE8"/></svg></span><span class="relay__c"><span class="sr">Claude: </span>Writes each email</span></li><li class="relay__step" style="--i:2;--l:2"><span class="relay__n"><svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="16" fill="#2A45F5"/><path d="M15 31 49 16 40 49 31 37Z" fill="#fff"/><path d="M31 37 49 16" stroke="#2A45F5" stroke-width="3"/></svg></span><span class="relay__c"><span class="sr">Silverthread: </span>Sends from your Gmail</span></li><li class="relay__step" style="--i:3;--l:2"><span class="relay__n"><svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="16" fill="#2A45F5"/><circle cx="32" cy="32" r="16" fill="none" stroke="#fff" stroke-width="4.5"/><path d="M32 23v10l7 4" fill="none" stroke="#fff" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="relay__c"><span class="sr">Silverthread: </span>Follows up</span></li><li class="relay__step" style="--i:4;--l:3"><span class="relay__n"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="32" fill="#2E8B57"/><path d="M28 21 17 31l11 10M17 31h18a10 10 0 0 1 10 10v4" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="relay__c"><span class="sr">They: </span>Reply</span></li><li class="relay__step" style="--i:5;--l:2"><span class="relay__n"><svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="16" fill="#2A45F5"/><rect x="21" y="21" width="22" height="22" rx="4" fill="#fff"/></svg></span><span class="relay__c"><span class="sr">Silverthread: </span>Stops the rest</span></li><li class="relay__step relay__step--ghost" style="--i:6;--l:2"><span class="relay__n"><svg viewBox="0 0 64 64" aria-hidden="true"><rect x="2" y="2" width="60" height="60" rx="15" fill="none" stroke="#8C8C8C" stroke-width="2.5" stroke-dasharray="6 5"/><circle cx="32" cy="32" r="14" fill="none" stroke="#8C8C8C" stroke-width="4"/><path d="M32 24v9l6 3.5" fill="none" stroke="#8C8C8C" stroke-width="4" stroke-linecap="round"/><path d="M13 51 51 13" stroke="#D9472A" stroke-width="4.5" stroke-linecap="round"/></svg></span><span class="relay__c"><s>Next <span class="nb">follow-up</span></s></span></li></ol></div>
+  <div class="shots">
+    <div class="tabs" role="tablist"><button type="button" role="tab" id="t1" aria-controls="p1" aria-selected="true">Send and follow up</button><button type="button" role="tab" id="t2" aria-controls="p2" aria-selected="false" tabindex="-1">Who replied?</button><button type="button" role="tab" id="t3" aria-controls="p3" aria-selected="false" tabindex="-1">Write the next one</button></div><div class="frame" role="tabpanel" id="p1" aria-labelledby="t1"><div class="panel dk"><div class="app"><svg viewBox="0 0 256 257" aria-hidden="true"><path fill="#D97757" d="m50.228 170.321 50.357-28.257.843-2.463-.843-1.361h-2.462l-8.426-.518-28.775-.778-24.952-1.037-24.175-1.296-6.092-1.297L0 125.796l.583-3.759 5.12-3.434 7.324.648 16.202 1.101 24.304 1.685 17.629 1.037 26.118 2.722h4.148l.583-1.685-1.426-1.037-1.101-1.037-25.147-17.045-27.22-18.017-14.258-10.37-7.713-5.25-3.888-4.925-1.685-10.758 7-7.713 9.397.649 2.398.648 9.527 7.323 20.35 15.75L94.817 91.9l3.889 3.24 1.555-1.102.195-.777-1.75-2.917-14.453-26.118-15.425-26.572-6.87-11.018-1.814-6.61c-.648-2.723-1.102-4.991-1.102-7.778l7.972-10.823L71.42 0 82.05 1.426l4.472 3.888 6.61 15.101 10.694 23.786 16.591 32.34 4.861 9.592 2.592 8.879.973 2.722h1.685v-1.556l1.36-18.211 2.528-22.36 2.463-28.776.843-8.1 4.018-9.722 7.971-5.25 6.222 2.981 5.12 7.324-.713 4.73-3.046 19.768-5.962 30.98-3.889 20.739h2.268l2.593-2.593 10.499-13.934 17.628-22.036 7.778-8.749 9.073-9.657 5.833-4.601h11.018l8.1 12.055-3.628 12.443-11.342 14.388-9.398 12.184-13.48 18.147-8.426 14.518.778 1.166 2.01-.194 30.46-6.481 16.462-2.982 19.637-3.37 8.88 4.148.971 4.213-3.5 8.62-20.998 5.184-24.628 4.926-36.682 8.685-.454.324.519.648 16.526 1.555 7.065.389h17.304l32.21 2.398 8.426 5.574 5.055 6.805-.843 5.184-12.962 6.611-17.498-4.148-40.83-9.721-14-3.5h-1.944v1.167l11.666 11.406 21.387 19.314 26.767 24.887 1.36 6.157-3.434 4.86-3.63-.518-23.526-17.693-9.073-7.972-20.545-17.304h-1.36v1.814l4.73 6.935 25.017 37.59 1.296 11.536-1.814 3.76-6.481 2.268-7.13-1.297-14.647-20.544-15.1-23.138-12.185-20.739-1.49.843-7.194 77.448-3.37 3.953-7.778 2.981-6.48-4.925-3.436-7.972 3.435-15.749 4.148-20.544 3.37-16.333 3.046-20.285 1.815-6.74-.13-.454-1.49.194-15.295 20.999-23.267 31.433-18.406 19.702-4.407 1.75-7.648-3.954.713-7.064 4.277-6.286 25.47-32.405 15.36-20.092 9.917-11.6-.065-1.686h-.583L44.07 198.125l-12.055 1.555-5.185-4.86.648-7.972 2.463-2.593 20.35-13.999-.064.065Z"/></svg><span class="sr">Claude</span></div><div class="you">Send these, and follow up with anyone who doesn’t reply.</div><div class="ai"><span class="av"><svg width="16" height="16" viewBox="0 0 24 24"><path d="M12 2.5 L13.8 10.2 L21.5 12 L13.8 13.8 L12 21.5 L10.2 13.8 L2.5 12 L10.2 10.2 Z" fill="#EDEDE8"/></svg></span><div class="t"><ol class="sched"><li style="--dot:#2A45F5"><b>First email goes out from your Gmail</b><span>Tuesday</span></li><li style="--dot:#7C8DFF"><b>A <span class="nb">follow-up</span> goes to anyone who hasn’t replied</b><span>Friday</span></li><li style="--dot:#2E8B57"><b>Anyone who replies is taken out</b><span>As soon as they answer</span></li></ol></div></div></div></div><div class="frame frame--b" role="tabpanel" id="p2" aria-labelledby="t2" hidden><div class="panel dk"><div class="app"><svg viewBox="0 0 256 257" aria-hidden="true"><path fill="#D97757" d="m50.228 170.321 50.357-28.257.843-2.463-.843-1.361h-2.462l-8.426-.518-28.775-.778-24.952-1.037-24.175-1.296-6.092-1.297L0 125.796l.583-3.759 5.12-3.434 7.324.648 16.202 1.101 24.304 1.685 17.629 1.037 26.118 2.722h4.148l.583-1.685-1.426-1.037-1.101-1.037-25.147-17.045-27.22-18.017-14.258-10.37-7.713-5.25-3.888-4.925-1.685-10.758 7-7.713 9.397.649 2.398.648 9.527 7.323 20.35 15.75L94.817 91.9l3.889 3.24 1.555-1.102.195-.777-1.75-2.917-14.453-26.118-15.425-26.572-6.87-11.018-1.814-6.61c-.648-2.723-1.102-4.991-1.102-7.778l7.972-10.823L71.42 0 82.05 1.426l4.472 3.888 6.61 15.101 10.694 23.786 16.591 32.34 4.861 9.592 2.592 8.879.973 2.722h1.685v-1.556l1.36-18.211 2.528-22.36 2.463-28.776.843-8.1 4.018-9.722 7.971-5.25 6.222 2.981 5.12 7.324-.713 4.73-3.046 19.768-5.962 30.98-3.889 20.739h2.268l2.593-2.593 10.499-13.934 17.628-22.036 7.778-8.749 9.073-9.657 5.833-4.601h11.018l8.1 12.055-3.628 12.443-11.342 14.388-9.398 12.184-13.48 18.147-8.426 14.518.778 1.166 2.01-.194 30.46-6.481 16.462-2.982 19.637-3.37 8.88 4.148.971 4.213-3.5 8.62-20.998 5.184-24.628 4.926-36.682 8.685-.454.324.519.648 16.526 1.555 7.065.389h17.304l32.21 2.398 8.426 5.574 5.055 6.805-.843 5.184-12.962 6.611-17.498-4.148-40.83-9.721-14-3.5h-1.944v1.167l11.666 11.406 21.387 19.314 26.767 24.887 1.36 6.157-3.434 4.86-3.63-.518-23.526-17.693-9.073-7.972-20.545-17.304h-1.36v1.814l4.73 6.935 25.017 37.59 1.296 11.536-1.814 3.76-6.481 2.268-7.13-1.297-14.647-20.544-15.1-23.138-12.185-20.739-1.49.843-7.194 77.448-3.37 3.953-7.778 2.981-6.48-4.925-3.436-7.972 3.435-15.749 4.148-20.544 3.37-16.333 3.046-20.285 1.815-6.74-.13-.454-1.49.194-15.295 20.999-23.267 31.433-18.406 19.702-4.407 1.75-7.648-3.954.713-7.064 4.277-6.286 25.47-32.405 15.36-20.092 9.917-11.6-.065-1.686h-.583L44.07 198.125l-12.055 1.555-5.185-4.86.648-7.972 2.463-2.593 20.35-13.999-.064.065Z"/></svg><span class="sr">Claude</span></div><div class="you">Who replied to last week’s emails, and who hasn’t?</div><div class="ai"><span class="av"><svg width="16" height="16" viewBox="0 0 24 24"><path d="M12 2.5 L13.8 10.2 L21.5 12 L13.8 13.8 L12 21.5 L10.2 13.8 L2.5 12 L10.2 10.2 Z" fill="#EDEDE8"/></svg></span><div class="t"><dl class="stats"><div><dt>Replied</dt><dd>Ines, Tomás and 7 others</dd></div><div><dt>No reply yet</dt><dd>Rhonda and 28 others</dd></div><div><dt>Bounced</dt><dd>2</dd></div></dl></div></div></div></div><div class="frame" role="tabpanel" id="p3" aria-labelledby="t3" hidden><div class="panel dk"><div class="app"><svg viewBox="0 0 256 257" aria-hidden="true"><path fill="#D97757" d="m50.228 170.321 50.357-28.257.843-2.463-.843-1.361h-2.462l-8.426-.518-28.775-.778-24.952-1.037-24.175-1.296-6.092-1.297L0 125.796l.583-3.759 5.12-3.434 7.324.648 16.202 1.101 24.304 1.685 17.629 1.037 26.118 2.722h4.148l.583-1.685-1.426-1.037-1.101-1.037-25.147-17.045-27.22-18.017-14.258-10.37-7.713-5.25-3.888-4.925-1.685-10.758 7-7.713 9.397.649 2.398.648 9.527 7.323 20.35 15.75L94.817 91.9l3.889 3.24 1.555-1.102.195-.777-1.75-2.917-14.453-26.118-15.425-26.572-6.87-11.018-1.814-6.61c-.648-2.723-1.102-4.991-1.102-7.778l7.972-10.823L71.42 0 82.05 1.426l4.472 3.888 6.61 15.101 10.694 23.786 16.591 32.34 4.861 9.592 2.592 8.879.973 2.722h1.685v-1.556l1.36-18.211 2.528-22.36 2.463-28.776.843-8.1 4.018-9.722 7.971-5.25 6.222 2.981 5.12 7.324-.713 4.73-3.046 19.768-5.962 30.98-3.889 20.739h2.268l2.593-2.593 10.499-13.934 17.628-22.036 7.778-8.749 9.073-9.657 5.833-4.601h11.018l8.1 12.055-3.628 12.443-11.342 14.388-9.398 12.184-13.48 18.147-8.426 14.518.778 1.166 2.01-.194 30.46-6.481 16.462-2.982 19.637-3.37 8.88 4.148.971 4.213-3.5 8.62-20.998 5.184-24.628 4.926-36.682 8.685-.454.324.519.648 16.526 1.555 7.065.389h17.304l32.21 2.398 8.426 5.574 5.055 6.805-.843 5.184-12.962 6.611-17.498-4.148-40.83-9.721-14-3.5h-1.944v1.167l11.666 11.406 21.387 19.314 26.767 24.887 1.36 6.157-3.434 4.86-3.63-.518-23.526-17.693-9.073-7.972-20.545-17.304h-1.36v1.814l4.73 6.935 25.017 37.59 1.296 11.536-1.814 3.76-6.481 2.268-7.13-1.297-14.647-20.544-15.1-23.138-12.185-20.739-1.49.843-7.194 77.448-3.37 3.953-7.778 2.981-6.48-4.925-3.436-7.972 3.435-15.749 4.148-20.544 3.37-16.333 3.046-20.285 1.815-6.74-.13-.454-1.49.194-15.295 20.999-23.267 31.433-18.406 19.702-4.407 1.75-7.648-3.954.713-7.064 4.277-6.286 25.47-32.405 15.36-20.092 9.917-11.6-.065-1.686h-.583L44.07 198.125l-12.055 1.555-5.185-4.86.648-7.972 2.463-2.593 20.35-13.999-.064.065Z"/></svg><span class="sr">Claude</span></div><div class="you">Write a <span class="nb">follow-up</span> for everyone who hasn’t replied.</div><div class="ai"><span class="av"><svg width="16" height="16" viewBox="0 0 24 24"><path d="M12 2.5 L13.8 10.2 L21.5 12 L13.8 13.8 L12 21.5 L10.2 13.8 L2.5 12 L10.2 10.2 Z" fill="#EDEDE8"/></svg></span><div class="t">Each one builds on the first email you sent them. Have a look, and they’ll go out from your Gmail on Tuesday.</div></div></div></div>
+  </div>
+</section>
+
+<section class="stage peach">
+  <h2 class="h">Silverthread is a connector for Claude.</h2>
+  <p class="line">Add it once, next to Gmail. No extension, no new app.</p>
+  <div class="pic conn-pic" aria-hidden="true"><div class="panel conn"><div class="conn__h">Connectors</div><div class="conn__r"><span class="conn__i"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="52 42 88 66"><path fill="#4285f4" d="M58 108h14V74L52 59v43c0 3.32 2.69 6 6 6"/><path fill="#34a853" d="M120 108h14c3.32 0 6-2.69 6-6V59l-20 15"/><path fill="#fbbc04" d="M120 48v26l20-15v-8c0-7.42-8.47-11.65-14.4-7.2"/><path fill="#ea4335" d="M72 74V48l24 18 24-18v26L96 92"/><path fill="#c5221f" d="M52 51v8l20 15V48l-5.6-4.2c-5.94-4.45-14.4-.22-14.4 7.2"/></svg></span><b>Gmail</b><span class="sw"></span></div><div class="conn__r"><span class="conn__i"><svg width="30" height="30" viewBox="0 0 48 48" fill="none" aria-hidden="true"><defs><linearGradient id="mk2" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="48" y2="0" spreadMethod="repeat">
+<stop offset="0" stop-color="#C3C7CE"/><stop offset=".45" stop-color="#848B98"/><stop offset=".7" stop-color="#B4B9C2"/><stop offset="1" stop-color="#C3C7CE"/></linearGradient></defs><path d="M6 34 C 14 34, 16 12, 25 12 C 33 12, 34 24, 27 26 C 20 28, 20 18, 30 17 C 37 16, 40 22, 42 24" stroke="url(#mk2)" stroke-width="3.4" stroke-linecap="round"/><circle cx="42.5" cy="24.5" r="3.6" fill="#2A45F5"/></svg></span><b>Silverthread</b><span class="sw"></span></div></div></div>
+</section>
+
+<section class="stage cobalt">
+  <h2 class="h">Silverthread won’t embarrass you.</h2>
+  <p class="line">We’ve all sent a <span class="nb">follow-up</span> to someone who already said yes.</p>
+  <ul class="rules"><li><svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="16" fill="#2A45F5"/><path d="M19 33l9 9 17-19" fill="none" stroke="#fff" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/></svg><b>Claude asks before anything goes out.</b></li><li><svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="16" fill="#2A45F5"/><rect x="21" y="21" width="22" height="22" rx="4" fill="#fff"/></svg><b>Stops the moment they reply.</b></li><li><svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="16" fill="#2A45F5"/><rect x="14" y="20" width="36" height="25" rx="4" fill="none" stroke="#fff" stroke-width="4"/><path d="M16 23l16 12 16-12" fill="none" stroke="#fff" stroke-width="4" stroke-linejoin="round"/></svg><b>Nobody gets the same email twice.</b></li><li><svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="16" fill="#2A45F5"/><circle cx="32" cy="32" r="15" fill="none" stroke="#fff" stroke-width="4.5"/><path d="M21.5 42.5 42.5 21.5" stroke="#fff" stroke-width="4.5" stroke-linecap="round"/></svg><b>Anyone who unsubscribes stays out.</b></li></ul>
+  <div class="pic" aria-hidden="true"><div class="panel"><div class="m"><span class="mav" style="background:#ECE6F6;color:#5B3E99">IH</span><div class="mb"><div class="mh"><b>Ines Haldane</b><span>Thursday 2:14 PM</span></div><p>Yes, let’s talk. Tuesday at 10?</p></div></div><div class="cut"><s>Friday <span class="nb">follow-up</span></s><span class="pill">Cancelled when she replied</span></div></div></div>
+</section>
+
+<section class="stage ink end">
+  <h2 class="h">Join the waitlist.</h2>
+  <a class="btn" href="#step1" data-join>Join</a>
+</section>
+</main>
+<footer><p>Silverthread is a side project. <a href="mailto:hello@getsilverthread.com">hello@getsilverthread.com</a></p><p id="privacy"><b>Privacy notice.</b> If you join the waitlist, we keep your email address and any answers you give, along with the ad or link that brought you here, and we use them only to tell you about Silverthread, invite you to try it or the product it becomes, and work out what to build. We don’t sell them. Our emails go out through Kit, and this page uses the Meta pixel to see which of our ads bring people here. To have your details deleted, email <a href="mailto:hello@getsilverthread.com">hello@getsilverthread.com</a>.</p><p>Not affiliated with Anthropic or OpenAI.</p></footer>
+</div>
+
+<script>
+var KIT_FORM_ID = "10334012", META_PIXEL_ID = "1169526352104801", ARM = "silverthread";
+var KIT = "https://app.kit.com/forms/" + KIT_FORM_ID + "/subscriptions";
+if (!/^META_/.test(META_PIXEL_ID)) {
+  !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+  fbq('init', META_PIXEL_ID); fbq('track', 'PageView');
+}
+var qs = new URLSearchParams(location.search), email = "";
+function tracking(fd) {
+  fd.append("fields[arm]", ARM);
+  ["utm_source", "utm_medium", "utm_campaign", "utm_content"].forEach(function (k) { if (qs.get(k)) fd.append("fields[" + k + "]", qs.get(k)); });
+  if (qs.get("ref")) fd.append("fields[ref]", qs.get("ref"));
+  return fd;
+}
+function post(fd) { return fetch(KIT, { method: "POST", headers: { Accept: "application/json" }, body: fd }).then(function (r) { return r.json(); }).then(function (j) { if (!j || (j.status !== "success" && !(j.status === "quarantined" && j.url))) throw j; return j; }); }
+function robotCheck(form, url, then) {
+  var p = document.createElement("p"), a = document.createElement("a");
+  p.className = "q robot"; a.href = url; a.target = "_blank"; a.rel = "noopener"; a.textContent = "Confirm you’re not a robot";
+  p.append("One more step: ", a, " " + then); form.hidden = true; form.after(p); bring(p, a);
+}
+function still() { return window.matchMedia("(prefers-reduced-motion: reduce)").matches; }
+function bring(el, focus) { el.scrollIntoView({ behavior: still() ? "auto" : "smooth", block: el.offsetHeight > innerHeight ? "start" : "center" }); if (focus) focus.focus({ preventScroll: true }); }
+function fail(form, msg) { var e = form.querySelector(".err"); e.textContent = msg; e.hidden = false; }
+function missing(form) {
+  var names = {}; form.querySelectorAll("input[type=radio]").forEach(function (i) { names[i.name] = names[i.name] || form.querySelector('input[name="' + i.name + '"]:checked'); });
+  return Object.keys(names).some(function (k) { return !names[k]; });
+}
+document.getElementById("step1").addEventListener("submit", function (e) {
+  e.preventDefault(); var f = e.target, b = f.querySelector("button");
+  if (missing(f)) return fail(f, "Pick the AI you use most.");
+  if (!f.email_address.checkValidity() || !/\.[^.@\s]{2,}\s*$/.test(f.email_address.value)) return fail(f, "That email doesn't look right.");
+  b.disabled = true; email = f.email_address.value.trim();
+  post(tracking(new FormData(f))).then(function (j) {
+    if (j.status === "quarantined") return robotCheck(f, j.url, "and you’re on the waitlist.");
+    if (window.fbq) fbq("track", "Lead");
+    var s2 = document.getElementById("step2"); f.hidden = true; s2.hidden = false; bring(s2, s2.querySelector("input"));
+  }).catch(function () { b.disabled = false; fail(f, "Something went wrong. Try again?"); });
+});
+document.getElementById("step2").addEventListener("submit", function (e) {
+  e.preventDefault(); var f = e.target, b = f.querySelector("button");
+  if (missing(f)) return fail(f, "One tap on each, please.");
+  b.disabled = true; var fd = new FormData(f); fd.append("email_address", email);
+  post(fd).then(function (j) {
+    if (j.status === "quarantined") return robotCheck(f, j.url, "and your answers are saved.");
+    if (window.fbq) fbq("track", "CompleteRegistration");
+    var d = document.getElementById("done"); f.hidden = true; d.hidden = false; bring(d, d.querySelector("h2"));
+  }).catch(function () { b.disabled = false; fail(f, "Something went wrong. Try again?"); });
+});
+document.getElementById("copy").addEventListener("click", function () {
+  var u = location.origin + location.pathname + "?ref=share";
+  (navigator.clipboard ? navigator.clipboard.writeText(u) : Promise.reject()).then(function () { document.getElementById("copied").hidden = false; }).catch(function () { prompt("Copy this link:", u); });
+});
+</script>
+<script>
+(function () {
+  var tabs = [].slice.call(document.querySelectorAll('[role="tab"]'));
+  function pick(tab) {
+    tabs.forEach(function (t) {
+      var on = t === tab;
+      t.setAttribute("aria-selected", on ? "true" : "false");
+      t.tabIndex = on ? 0 : -1;
+      document.getElementById(t.getAttribute("aria-controls")).hidden = !on;
+    });
+  }
+  tabs.forEach(function (t, i) {
+    t.addEventListener("click", function () { pick(t); });
+    t.addEventListener("keydown", function (e) {
+      if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
+      var n = tabs[(i + (e.key === "ArrowRight" ? 1 : tabs.length - 1)) % tabs.length]; pick(n); n.focus();
+    });
+  });
+  document.querySelector("[data-join]").addEventListener("click", function (e) {
+    e.preventDefault();
+    var s1 = document.getElementById("step1"), s2 = document.getElementById("step2"), d = document.getElementById("done"), r = document.querySelector(".robot");
+    var t = r ? r : !s1.hidden ? s1 : !s2.hidden ? s2 : d;
+    var f = t === s1 ? s1.querySelector("input[name=email_address]") : t.querySelector("input, button, a");
+    bring(t, f);
+  });
+})();
+</script>
+</body></html>
